@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jogo da Velha — Kauã Levino</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="container">
+  <header>
+    <h1>⭕ Jogo da Velha ❌</h1>
+    <p class="subtitulo">Projeto de Programação Mobile — versão web jogável</p>
+  </header>
+
+  <section class="controles" aria-label="Modo de jogo">
+    <div class="grupo">
+      <label for="modo">Modo</label>
+      <select id="modo">
+        <option value="amigo">Dois jogadores</option>
+        <option value="facil">Contra o computador — fácil</option>
+        <option value="dificil">Contra o computador — difícil</option>
+      </select>
+    </div>
+    <button id="reiniciar" type="button">🔄 Nova partida</button>
+    <button id="zerar" type="button">Zerar placar</button>
+  </section>
+
+  <p id="status" class="status" role="status">Vez do ❌</p>
+
+  <section id="tabuleiro" class="tabuleiro" aria-label="Tabuleiro 3 por 3"></section>
+
+  <section class="placar" aria-label="Placar">
+    <div class="cartao xis"><span class="simbolo">❌</span><strong id="placar-x">0</strong><small>vitórias</small></div>
+    <div class="cartao empate"><span class="simbolo">🤝</span><strong id="placar-empate">0</strong><small>empates</small></div>
+    <div class="cartao bolinha"><span class="simbolo">⭕</span><strong id="placar-o">0</strong><small>vitórias</small></div>
+  </section>
+
+  <footer>
+    <p>Feito por <a href="https://github.com/kauaServ1d">Kauã Silva de Souza Levino</a> ·
+    Técnico em Desenvolvimento de Sistemas</p>
+  </footer>
+</main>
+<script src="js/app.js"></script>
+</body>
+</html>
