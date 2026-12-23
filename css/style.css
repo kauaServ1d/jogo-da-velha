@@ -1,0 +1,72 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: linear-gradient(160deg, #1a1b3a 0%, #2d1b4e 55%, #3b1054 100%);
+  color: #f2f0ff;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 24px 16px 40px;
+}
+
+.container { width: 100%; max-width: 460px; text-align: center; }
+
+h1 { font-size: clamp(1.7rem, 6vw, 2.4rem); letter-spacing: .5px; }
+.subtitulo { color: #c9c2f5; margin-top: 6px; font-size: .95rem; }
+
+.controles {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  justify-content: center; align-items: end;
+  margin: 24px 0 8px;
+}
+.grupo { display: flex; flex-direction: column; gap: 4px; text-align: left; }
+.grupo label { font-size: .8rem; color: #c9c2f5; text-transform: uppercase; letter-spacing: 1px; }
+
+select, button {
+  font: inherit; border-radius: 10px; border: 1px solid #6d5bd0;
+  background: #241b4d; color: #f2f0ff; padding: 10px 14px; cursor: pointer;
+}
+button:hover, select:hover { background: #32256b; }
+button:focus-visible, select:focus-visible, .casa:focus-visible {
+  outline: 3px solid #ffd166; outline-offset: 2px;
+}
+
+.status { font-size: 1.25rem; font-weight: 600; min-height: 1.8em; margin: 10px 0 14px; }
+
+.tabuleiro {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+  width: min(92vw, 400px); margin: 0 auto;
+}
+.casa {
+  aspect-ratio: 1; border: none; border-radius: 16px; cursor: pointer;
+  background: rgba(255, 255, 255, .08);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .14);
+  font-size: clamp(2.6rem, 13vw, 4rem); line-height: 1;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .15s, transform .1s;
+}
+.casa:hover:not(:disabled) { background: rgba(255, 255, 255, .16); }
+.casa:active:not(:disabled) { transform: scale(.96); }
+.casa:disabled { cursor: default; opacity: 1; }
+.casa.vencedora {
+  background: linear-gradient(145deg, #ffd166, #f4a261);
+  box-shadow: 0 0 22px rgba(255, 209, 102, .65);
+  animation: pulso .6s ease-in-out 2;
+}
+@keyframes pulso { 50% { transform: scale(1.07); } }
+@media (prefers-reduced-motion: reduce) { .casa.vencedora { animation: none; } }
+
+.placar { display: flex; gap: 10px; justify-content: center; margin-top: 24px; }
+.cartao {
+  flex: 1; max-width: 130px; padding: 12px 6px; border-radius: 14px;
+  background: rgba(255, 255, 255, .07);
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+}
+.cartao .simbolo { font-size: 1.4rem; }
+.cartao strong { font-size: 1.8rem; }
+.cartao small { color: #c9c2f5; text-transform: uppercase; letter-spacing: 1px; font-size: .68rem; }
+
+footer { margin-top: 28px; color: #a79ee0; font-size: .88rem; }
+footer a { color: #ffd166; text-decoration: none; }
+footer a:hover { text-decoration: underline; }
